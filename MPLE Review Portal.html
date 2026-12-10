@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#2563eb">
+
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MPLE Review Portal</title>
+<link rel="icon" type="image/png" href="mple.png">
+
+<style>
+
+:root{
+--bg:#081627;
+--panel:#0d2f52;
+--accent:#57e6ff;
+--success:#37ff8b;
+--text:#eefaff;
+--gold:#f4c542;
+--danger:#ff4d5e;
+--warning:#ffb52e;
+}
+
+*{
+box-sizing:border-box;
+font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+min-height:100vh;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background-image:
+linear-gradient(rgba(87,230,255,.08) 1px,transparent 1px),
+linear-gradient(90deg,rgba(87,230,255,.08) 1px,transparent 1px);
+background-size:32px 32px;
+pointer-events:none;
+z-index:-1;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+padding:30px 20px;
+text-align:center;
+background:linear-gradient(#0b3157,#081627);
+}
+
+.hero h1{
+margin:0;
+font-size:clamp(2rem,6vw,3rem);
+color:#5ee8ff;
+text-shadow:0 0 15px rgba(94,232,255,.4);
+}
+
+.subtitle{
+margin-top:8px;
+color:#b9eefa;
+}
+
+.pipe{
+height:10px;
+max-width:900px;
+margin:20px auto;
+background:linear-gradient(90deg,#777,#ddd,#999);
+border-radius:10px;
+overflow:hidden;
+position:relative;
+}
+
+.pipe::after{
+content:"";
+position:absolute;
+top:0;
+left:-20%;
+width:20%;
+height:100%;
+background:#5ee8ff;
+box-shadow:0 0 15px #5ee8ff;
+animation:flow 4s linear infinite;
+}
+
+@keyframes flow{
+to{
+left:120%;
+}
+}
+
+/* ================= CONTROLS ================= */
+
+.controls{
+display:flex;
+gap:10px;
+justify-content:center;
+flex-wrap:wrap;
+max-width:1000px;
+margin:auto;
+}
+
+.controls input,
+.controls select{
+padding:12px 16px;
+border-radius:20px;
+border:1px solid #5ee8ff;
+background:#11253a;
+color:white;
+outline:none;
+}
+
+.controls input{
+min-width:220px;
+}
+
+.controls input:focus,
+.controls select:focus{
+box-shadow:0 0 10px rgba(87,230,255,.4);
+}
+
+/* ================= STATS ================= */
+
+.stats{
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+max-width:1200px;
+margin:auto;
+}
+
+.stat{
+padding:18px;
+background:#0c2238;
+border-radius:14px;
+text-align:center;
+border:1px solid #173d5d;
+}
+
+.stat span{
+font-size:1.7rem;
+font-weight:bold;
+color:#5ee8ff;
+}
+
+/* ================= ACHIEVEMENTS ================= */
+
+.achievements,
+.notes,
+.reset-section{
+max-width:1200px;
+margin:20px auto;
+background:#0c2238;
+padding:20px;
+border-radius:12px;
+border:1px solid #173d5d;
+}
+
+.achievements h3,
+.notes h3,
+.reset-section h3{
+margin-top:0;
+}
+
+.award{
+display:inline-block;
+padding:8px 12px;
+margin:5px;
+border-radius:20px;
+background:#16334f;
+border:1px solid #3d718e;
+}
+
+.master-btn{
+background:gold;
+color:#111;
+border:none;
+border-radius:10px;
+padding:10px 16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.master-btn:hover{
+background:#ffe46b;
+}
+
+.master-btn:disabled{
+background:#555;
+color:#aaa;
+cursor:not-allowed;
+}
+
+/* ================= CARDS ================= */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+gap:18px;
+padding:25px;
+max-width:1500px;
+margin:auto;
+}
+
+.card{
+background:linear-gradient(135deg,#0e4f97,#083661);
+padding:18px;
+border-radius:18px;
+border:1px solid #4fe4ff;
+transition:.3s;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px #31dfff;
+}
+
+.card.done{
+outline:3px solid var(--success);
+box-shadow:0 0 20px rgba(55,255,139,.25);
+}
+
+.card.done::after{
+content:"✓ COMPLETED";
+position:absolute;
+top:12px;
+right:12px;
+font-size:.7rem;
+font-weight:bold;
+color:#081627;
+background:#37ff8b;
+padding:5px 8px;
+border-radius:10px;
+}
+
+.icon{
+font-size:44px;
+}
+
+.title{
+font-weight:bold;
+margin:10px 0;
+line-height:1.35;
+}
+
+.category{
+font-size:.8rem;
+color:#9fefff;
+}
+
+.btn{
+display:inline-block;
+border:none;
+padding:9px 12px;
+border-radius:8px;
+cursor:pointer;
+margin:3px;
+text-decoration:none;
+font-size:.9rem;
+font-weight:600;
+}
+
+.open-btn{
+background:#00a9ff;
+color:white;
+}
+
+.open-btn:hover{
+background:#31c1ff;
+}
+
+.complete-btn{
+background:#37ff8b;
+color:#071c13;
+}
+
+.complete-btn:hover{
+background:#69ffa8;
+}
+
+.complete-btn:disabled{
+background:#214e3a;
+color:#7bb493;
+cursor:not-allowed;
+}
+
+.cert-btn{
+background:#f4c542;
+color:#111;
+}
+
+.cert-btn:hover{
+background:#ffe16a;
+}
+
+.cert-btn:disabled{
+background:#4d4d4d;
+color:#999;
+cursor:not-allowed;
+}
+
+/* ================= NOTES ================= */
+
+textarea{
+width:100%;
+height:140px;
+background:#091a2a;
+color:white;
+border-radius:10px;
+padding:10px;
+border:1px solid #325b7e;
+resize:vertical;
+outline:none;
+}
+
+textarea:focus{
+border-color:#5ee8ff;
+}
+
+/* ================= RESET ================= */
+
+.reset-section{
+text-align:center;
+}
+
+.reset-btn,
+.reset-all-btn{
+border:none;
+padding:10px 18px;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+margin:5px;
+}
+
+.reset-btn{
+background:var(--warning);
+color:#111;
+}
+
+.reset-btn:hover{
+background:#ffd166;
+}
+
+.reset-all-btn{
+background:var(--danger);
+color:white;
+}
+
+.reset-all-btn:hover{
+background:#ff7180;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.85);
+z-index:999;
+overflow:auto;
+padding:20px;
+}
+
+.certificate{
+background:white;
+color:black;
+width:90%;
+max-width:900px;
+margin:30px auto;
+padding:45px;
+text-align:center;
+border:12px solid gold;
+box-shadow:0 0 30px rgba(255,215,0,.3);
+}
+
+.certificate h1{
+font-size:2rem;
+color:#153c5c;
+}
+
+.certificate h2{
+font-size:1.8rem;
+margin:25px 0;
+}
+
+.certificate p{
+line-height:1.6;
+}
+
+.cert-number,
+.cert-date{
+color:#555;
+font-weight:bold;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+text-align:center;
+padding:30px 20px;
+color:#8bb8cb;
+font-size:.85rem;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+.hero{
+padding:25px 12px;
+}
+
+.grid{
+padding:15px;
+grid-template-columns:1fr;
+}
+
+.stats{
+padding:15px;
+grid-template-columns:repeat(2,1fr);
+}
+
+.controls{
+padding:0 10px;
+}
+
+.controls input,
+.controls select{
+width:100%;
+}
+
+.certificate{
+width:100%;
+padding:25px 15px;
+border-width:7px;
+}
+
+.certificate h1{
+font-size:1.5rem;
+}
+
+.certificate h2{
+font-size:1.3rem;
+}
+
+}
+
+/* ================= PRINT ================= */
+
+@media print{
+
+body *{
+visibility:hidden !important;
+}
+
+.certificate,
+.certificate *{
+visibility:visible !important;
+}
+
+.certificate{
+position:absolute;
+left:0;
+top:0;
+width:100%;
+margin:0;
+box-shadow:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+<!-- ================= HERO ================= -->
+
+<div class="hero">
+
+<h1>MPLE REVIEW PORTAL</h1>
+
+<div class="subtitle">
+Master Plumbing Licensure Examination Review - February 2027 MPLE Exam
+</div>
+
+<div class="pipe"></div>
+
+<div class="controls">
+
+<input
+id="studentName"
+placeholder="Enter Learner Name"
+>
+
+<input
+id="search"
+placeholder="🔍 Search topic..."
+>
+
+<select id="filter">
+
+<option value="All">All Topics</option>
+
+<option value="Sanitation">
+Sanitation
+</option>
+
+<option value="Water Supply">
+Water Supply
+</option>
+
+<option value="Code & Ethics">
+Code & Ethics
+</option>
+
+<option value="Calculations">
+Calculations
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<div class="stats">
+
+<div class="stat">
+Completed
+<br>
+<span id="count">0</span>/15
+</div>
+
+<div class="stat">
+Progress
+<br>
+<span id="pct">0%</span>
+</div>
+
+<div class="stat">
+Achievements
+<br>
+<span id="achCnt">0</span>
+</div>
+
+<div class="stat">
+Study Streak
+<br>
+<span id="streak">1 Day</span>
+</div>
+
+</div>
+
+
+<!-- ================= ACHIEVEMENTS ================= -->
+
+<div class="achievements">
+
+<h3>🏆 Achievement Center</h3>
+
+<div id="achievements">
+No achievements yet. Start reviewing!
+</div>
+
+<br>
+
+<button
+id="masterButton"
+class="master-btn"
+onclick="masterCertificate()"
+disabled
+>
+🔒 Master Certificate
+</button>
+
+</div>
+
+
+<!-- ================= TOPICS ================= -->
+
+<div id="grid" class="grid"></div>
+
+
+<!-- ================= NOTES ================= -->
+
+<div class="notes">
+
+<h3>📝 Study Notes</h3>
+
+<textarea
+id="notes"
+placeholder="Write your study notes here..."
+></textarea>
+
+</div>
+
+
+<!-- ================= RESET ================= -->
+
+<div class="reset-section">
+
+<h3>⚙️ Portal Settings</h3>
+
+<p>
+Use these buttons to manage your review progress.
+</p>
+
+<button
+class="reset-btn"
+onclick="resetProgress()"
+>
+🔄 Reset Progress
+</button>
+
+<button
+class="reset-all-btn"
+onclick="resetAllData()"
+>
+🗑️ Reset All Data
+</button>
+
+</div>
+
+
+<!-- ================= CERTIFICATE MODAL ================= -->
+
+<div id="modal" class="modal">
+
+<div class="certificate">
+
+<h1 id="certTitle">
+TOPIC COMPLETION CERTIFICATE
+</h1>
+
+<h2 id="certName">
+Learner
+</h2>
+
+<p id="certDescription"></p>
+
+<p
+class="cert-number"
+id="certNumber">
+</p>
+
+<p
+class="cert-date"
+id="certDate">
+</p>
+
+<br>
+
+<p>
+<strong>MPLE REVIEW PORTAL</strong>
+</p>
+
+<p>
+Master Plumbing Licensure Examination Review
+</p>
+
+<br><br>
+
+<p>
+_______________________________
+<br>
+Program Administrator
+</p>
+
+<br>
+
+<button
+class="btn open-btn"
+onclick="window.print()"
+>
+🖨️ Print / Save PDF
+</button>
+
+<button
+class="btn cert-btn"
+onclick="closeCertificate()"
+>
+Close
+</button>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<strong>MPLE Review Portal</strong> © 2026–2027
+<br>
+Created by: <strong>Engr. Jason Familaran</strong>
+<br>
+For educational and review purposes.
+
+</footer>
+
+
+<script>
+
+
+/* =====================================================
+   TOPICS
+===================================================== */
+
+const items = [
+[
+'📚',
+'HISTORY OF PLUMBING CODE',
+'https://forms.gle/zD1SYhivMbZ4v9JE6',
+'RNPCP',
+],
+
+[
+'📘',
+'DEFINITION OF TERMS',
+'https://forms.gle/bEDfx5DALRYBSqWL7',
+'RNPCP',
+],
+
+[
+'⚖️',
+'IRR: RULES AND SECTIONS OF RA 1378',
+'https://forms.gle/UZjWRMaMX5YRm6sD6',
+'IRR of RA 1378',
+],
+
+[
+'📜',
+'BASIC PRINCIPLES',
+'https://forms.gle/zLUMVsAedie9F9K59',
+'RNPCP',
+],
+
+[
+'📖',
+'CODE OF ETHICS: OLD & 2025 VERSION',
+'https://forms.gle/sCH11J9JZFsVaF7q7',
+'CODE OF ETHICS',
+],
+
+[
+'🚽',
+'PLUMBING FIXTURES',
+'https://forms.gle/BDCvv2oUQBVjVBMY7',
+'RNPCP',
+],
+
+[
+'🚿',
+'WATER SUPPLY FIXTURE UNITS & SIZES',
+'https://forms.gle/EpC7WEqzYecQGxjb6',
+'RNPCP',
+],
+
+[
+'🚰',
+'DRAINAGE FIXTURE UNITS AND SIZES',
+'https://forms.gle/3pcLXdzsy7fFdNt79',
+'RNPCP',
+],
+
+[
+'🕳️',
+'DRAINAGE AND SEWER',
+'https://forms.gle/7PSz1xVNN5mbAWAQA',
+'RNPCP',
+],
+
+[
+'⬆️',
+'VENTILATION SYSTEM',
+'https://forms.gle/se5n1KuYk55vqrMQ9',
+'RNPCP',
+],
+
+[
+'🔢',
+'ALGEBRA',
+'https://forms.gle/tTFetTC5BgX7seLS9',
+'PLUMBING ARITHMETIC',
+],
+
+[
+'👨‍🔧',
+'PLUMBING QUESTIONS',
+'https://forms.gle/2QkTHG9WPyQ8iQx9A',
+'BONUS',
+],
+
+[
+'🧮',
+'ARITHMETIC QUESTIONS',
+'https://forms.gle/18PiHpzeggkwoDBB8',
+'BONUS',
+],
+];
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const grid =
+document.getElementById("grid");
+
+const search =
+document.getElementById("search");
+
+const filter =
+document.getElementById("filter");
+
+const studentName =
+document.getElementById("studentName");
+
+const notes =
+document.getElementById("notes");
+
+const modal =
+document.getElementById("modal");
+
+const count =
+document.getElementById("count");
+
+const pct =
+document.getElementById("pct");
+
+const achCnt =
+document.getElementById("achCnt");
+
+const achievements =
+document.getElementById("achievements");
+
+const streak =
+document.getElementById("streak");
+
+const masterButton =
+document.getElementById("masterButton");
+
+const certTitle =
+document.getElementById("certTitle");
+
+const certName =
+document.getElementById("certName");
+
+const certDescription =
+document.getElementById("certDescription");
+
+const certNumber =
+document.getElementById("certNumber");
+
+const certDate =
+document.getElementById("certDate");
+
+
+/* =====================================================
+   CHECK COMPLETION
+===================================================== */
+
+function isCompleted(i){
+
+return localStorage.getItem("done"+i) === "1";
+
+}
+
+
+/* =====================================================
+   BUILD CARDS
+===================================================== */
+
+function renderCards(){
+
+grid.innerHTML = "";
+
+const searchText =
+search.value.toLowerCase().trim();
+
+const selectedCategory =
+filter.value;
+
+items.forEach((x,i)=>{
+
+const title =
+x[1].toLowerCase();
+
+const category =
+x[3];
+
+const matchesSearch =
+title.includes(searchText);
+
+const matchesCategory =
+selectedCategory === "All" ||
+category === selectedCategory;
+
+if(!matchesSearch || !matchesCategory){
+
+return;
+
+}
+
+const completed =
+isCompleted(i);
+
+const card =
+document.createElement("div");
+
+card.className =
+"card" + (completed ? " done" : "");
+
+
+card.innerHTML = `
+
+<div class="icon">
+${x[0]}
+</div>
+
+<div class="category">
+${x[3]}
+</div>
+
+<div class="title">
+${x[1]}
+</div>
+
+<a
+class="btn open-btn"
+href="${x[2]}"
+target="_blank"
+>
+📖 Open Form
+</a>
+
+<br>
+
+<button
+class="btn complete-btn"
+onclick="markCompleted(${i})"
+${completed ? "disabled" : ""}
+>
+${completed ? "✓ 100% Completed" : "☑ Mark as Completed"}
+</button>
+
+<button
+class="btn cert-btn"
+onclick="topicCertificate(${i})"
+${completed ? "" : "disabled"}
+>
+${completed ? "🏆 Certificate" : "🔒 Certificate Locked"}
+</button>
+
+`;
+
+grid.appendChild(card);
+
+});
+
+}
+
+
+/* =====================================================
+   MARK TOPIC COMPLETED
+===================================================== */
+
+function markCompleted(i){
+
+if(isCompleted(i)){
+
+return;
+
+}
+
+const confirmComplete =
+confirm(
+"Have you finished and submitted this Google Form?\n\nClick OK to mark this topic as 100% completed."
+);
+
+if(!confirmComplete){
+
+return;
+
+}
+
+localStorage.setItem(
+"done"+i,
+"1"
+);
+
+localStorage.setItem(
+"lastStudy",
+new Date().toISOString()
+);
+
+refresh();
+
+renderCards();
+
+alert(
+"✅ Topic completed!\n\nThe certificate is now unlocked."
+);
+
+}
+
+
+/* =====================================================
+   REFRESH PROGRESS
+===================================================== */
+
+function refresh(){
+
+let completed = 0;
+
+for(let i=0;i<items.length;i++){
+
+if(isCompleted(i)){
+
+completed++;
+
+}
+
+}
+
+
+count.textContent =
+completed;
+
+const percentage =
+Math.round(
+completed/items.length*100
+);
+
+pct.textContent =
+percentage + "%";
+
+
+/* ================= ACHIEVEMENTS ================= */
+
+const badges = [];
+
+if(completed >= 1){
+
+badges.push(
+"🔰 First Step"
+);
+
+}
+
+if(completed >= 3){
+
+badges.push(
+"🥉 Beginner Plumber"
+);
+
+}
+
+if(completed >= 6){
+
+badges.push(
+"🥈 Apprentice Plumber"
+);
+
+}
+
+if(completed >= 9){
+
+badges.push(
+"🥇 Journeyman Plumber"
+);
+
+}
+
+if(completed >= 13){
+
+badges.push(
+"🏆 Master Plumber Candidate"
+);
+
+}
+
+
+if(badges.length){
+
+achievements.innerHTML =
+badges
+.map(x =>
+`<span class="award">${x}</span>`
+)
+.join("");
+
+}else{
+
+achievements.innerHTML =
+"No achievements yet. Start reviewing!";
+
+}
+
+achCnt.textContent =
+badges.length;
+
+
+/* ================= MASTER CERTIFICATE ================= */
+
+if(completed === items.length){
+
+masterButton.disabled = false;
+
+masterButton.innerHTML =
+"🏆 Master Certificate";
+
+}else{
+
+masterButton.disabled = true;
+
+masterButton.innerHTML =
+"🔒 Master Certificate";
+
+}
+
+
+/* ================= STREAK ================= */
+
+const lastStudy =
+localStorage.getItem("lastStudy");
+
+if(lastStudy){
+
+const last =
+new Date(lastStudy);
+
+const today =
+new Date();
+
+const diff =
+Math.floor(
+(today-last) /
+(1000*60*60*24)
+);
+
+if(diff === 0){
+
+streak.textContent =
+"🔥 Active Today";
+
+}else if(diff === 1){
+
+streak.textContent =
+"🔥 2 Day Streak";
+
+}else{
+
+streak.textContent =
+"1 Day";
+
+}
+
+}
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+search.addEventListener(
+"input",
+renderCards
+);
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+filter.addEventListener(
+"change",
+renderCards
+);
+
+
+/* =====================================================
+   STUDENT NAME
+===================================================== */
+
+studentName.value =
+localStorage.getItem(
+"studentName"
+) || "";
+
+studentName.addEventListener(
+"input",
+function(){
+
+localStorage.setItem(
+"studentName",
+this.value
+);
+
+}
+);
+
+
+/* =====================================================
+   NOTES
+===================================================== */
+
+notes.value =
+localStorage.getItem(
+"studyNotes"
+) || "";
+
+notes.addEventListener(
+"input",
+function(){
+
+localStorage.setItem(
+"studyNotes",
+this.value
+);
+
+}
+);
+
+
+/* =====================================================
+   CERTIFICATE NUMBER
+===================================================== */
+
+function certNo(){
+
+return "MPLE-" +
+new Date().getFullYear() +
+"-" +
+Date.now()
+.toString()
+.slice(-6);
+
+}
+
+
+/* =====================================================
+   TOPIC CERTIFICATE
+===================================================== */
+
+function topicCertificate(i){
+
+if(!isCompleted(i)){
+
+alert(
+"🔒 Certificate Locked\n\nComplete this topic first."
+);
+
+return;
+
+}
+
+const topic =
+items[i][1];
+
+const learner =
+studentName.value.trim() ||
+"MPLE Review Learner";
+
+modal.style.display =
+"block";
+
+certTitle.textContent =
+"TOPIC COMPLETION CERTIFICATE";
+
+certName.textContent =
+learner;
+
+certDescription.innerHTML =
+`
+This certificate recognizes
+<strong>${learner}</strong>
+for completing the following MPLE review topic:
+<br><br>
+
+<strong>${topic}</strong>
+
+<br><br>
+
+The learner has marked this topic as
+<strong>100% completed</strong>.
+`;
+
+certNumber.textContent =
+"Certificate No.: " +
+certNo();
+
+certDate.textContent =
+"Date Issued: " +
+new Date().toLocaleDateString(
+undefined,
+{
+year:"numeric",
+month:"long",
+day:"numeric"
+}
+);
+
+}
+
+
+/* =====================================================
+   MASTER CERTIFICATE
+===================================================== */
+
+function masterCertificate(){
+
+let completed = 0;
+
+for(let i=0;i<items.length;i++){
+
+if(isCompleted(i)){
+
+completed++;
+
+}
+
+}
+
+
+if(completed < items.length){
+
+alert(
+"🔒 Master Certificate Locked\n\nComplete all 15 topics first."
+);
+
+return;
+
+}
+
+
+const learner =
+studentName.value.trim() ||
+"MPLE Review Learner";
+
+modal.style.display =
+"block";
+
+certTitle.textContent =
+"🏆 MASTER REVIEW CERTIFICATE";
+
+certName.textContent =
+learner;
+
+certDescription.innerHTML =
+`
+This certificate recognizes
+<strong>${learner}</strong>
+for successfully completing all
+<strong>13 MPLE Review Topics</strong>
+in the MPLE Review Portal.
+<br><br>
+
+<strong>100% COMPLETION</strong>
+`;
+
+certNumber.textContent =
+"Certificate No.: " +
+certNo();
+
+certDate.textContent =
+"Date Issued: " +
+new Date().toLocaleDateString(
+undefined,
+{
+year:"numeric",
+month:"long",
+day:"numeric"
+}
+);
+
+}
+
+
+/* =====================================================
+   CLOSE CERTIFICATE
+===================================================== */
+
+function closeCertificate(){
+
+modal.style.display =
+"none";
+
+}
+
+
+/* =====================================================
+   CLOSE MODAL OUTSIDE
+===================================================== */
+
+modal.addEventListener(
+"click",
+function(event){
+
+if(event.target === modal){
+
+closeCertificate();
+
+}
+
+});
+
+
+/* =====================================================
+   RESET PROGRESS
+===================================================== */
+
+function resetProgress(){
+
+const confirmReset =
+confirm(
+"Are you sure you want to reset all completed topics?\n\nYour learner name and study notes will NOT be deleted."
+);
+
+if(!confirmReset){
+
+return;
+
+}
+
+for(let i=0;i<items.length;i++){
+
+localStorage.removeItem(
+"done"+i
+);
+
+}
+
+localStorage.removeItem(
+"lastStudy"
+);
+
+refresh();
+
+renderCards();
+
+alert(
+"🔄 Review progress has been reset."
+);
+
+}
+
+
+/* =====================================================
+   RESET ALL DATA
+===================================================== */
+
+function resetAllData(){
+
+const confirmReset =
+confirm(
+"WARNING!\n\nThis will permanently delete:\n\n• Completed topics\n• Achievements\n• Learner name\n• Study notes\n• Study activity\n\nAre you sure?"
+);
+
+if(!confirmReset){
+
+return;
+
+}
+
+localStorage.clear();
+
+studentName.value =
+"";
+
+notes.value =
+"";
+
+refresh();
+
+renderCards();
+
+alert(
+"🗑️ All portal data has been reset."
+);
+
+}
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+refresh();
+
+renderCards();
+
+</script>
+
+</body>
+</html>
+
