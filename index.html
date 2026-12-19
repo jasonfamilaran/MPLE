@@ -133,7 +133,7 @@ const items = [
     "url": "https://forms.gle/sAqwPPXCEXvigGU58",
     "category": "Definition of Terms",
     "group": "mastery",
-    "id": "mastery-1"
+    "id": "mastery-2"
   },
   {
     "icon": "🎯",
@@ -141,7 +141,7 @@ const items = [
     "url": "",
     "category": "Coming soon",
     "group": "mastery",
-    "id": "mastery-1"
+    "id": "mastery-3"
   },
   {
     "icon": "🔁",
@@ -161,25 +161,41 @@ const items = [
   },
   {
     "icon": "📄",
-    "title": "Reference PDF 1",
+    "title": "Primary Reference PDF 1",
     "url": "",
     "category": "PDF Reference",
-    "group": "reference",
+    "group": "primary",
     "id": "reference-1"
+  },
+  {
+    "icon": "📄",
+    "title": "Secondary Reference PDF 1",
+    "url": "",
+    "category": "PDF Reference",
+    "group": "secondary",
+    "id": "secondary-1"
+  },
+  {
+    "icon": "📄",
+    "title": "Other Reference File 1",
+    "url": "",
+    "category": "File Reference",
+    "group": "other",
+    "id": "other-1"
   }
 ];
-const groups=[{id:'original',name:'Group 1: Original Content',description:'Existing MPLE review topics and Google Forms.'},{id:'mastery',name:'Group 2: Mastery Test',description:'Mastery assessments. Add links when ready.'},{id:'refresher',name:'Group 3: Refresher',description:'Refresher assessments. Add links when ready.'},{id:'preboard',name:'Group 4: Pre-Board',description:'Pre-board examinations. Add links when ready.'},{id:'reference',name:'Reference Library (PDF)',description:'Open hosted PDF links or select a PDF from your device for this session. For permanent access across devices, upload PDFs to your website or cloud storage and set the url in the topic list.'}];
+  const groups=[{id:'original',name:'Group 1: Original Content',description:'Existing MPLE review topics and Google Forms.'},{id:'mastery',name:'Group 2: Mastery Test',description:'Mastery assessments. Add links when ready.'},{id:'refresher',name:'Group 3: Refresher',description:'Refresher assessments. Add links when ready.'},{id:'preboard',name:'Group 4: Pre-Board',description:'Pre-board examinations. Add links when ready.'},{id:'primary',name:'Group 5: Primary Reference',description:'Primary reference documents and PDFs.'},{id:'secondary',name:'Group 6: Secondary Reference',description:'Secondary reference documents and PDFs.'},{id:'other',name:'Group 7: Other',description:'Other reference documents and files.'}];
 // Preserve progress saved by the previous portal (done0 through done12).
 items.filter(x=>x.group==='original').forEach((x,i)=>{
   if(localStorage.getItem('done'+i)==='1' && localStorage.getItem('done:'+x.id)===null){
     localStorage.setItem('done:'+x.id,'1');
   }
 });
-const $=id=>document.getElementById(id);let activeGroup='original';const isCompleted=id=>localStorage.getItem('done:'+id)==='1';const assess=()=>items.filter(x=>x.group!=='reference'&&x.url.trim());
+const $=id=>document.getElementById(id);let activeGroup='original';const isCompleted=id=>localStorage.getItem('done:'+id)==='1';const assess=()=>items.filter(x=>!['primary','secondary','other'].includes(x.group)&&x.url.trim());
 $('studentName').value=localStorage.getItem('studentName')||'';$('notes').value=localStorage.getItem('studyNotes')||'';$('studentName').addEventListener('input',e=>localStorage.setItem('studentName',e.target.value));$('notes').addEventListener('input',e=>localStorage.setItem('studyNotes',e.target.value));
 const cats=[...new Set(items.filter(x=>x.group==='original').map(x=>x.category))];cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;$('filter').append(o)});
 groups.forEach(g=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=g.name;b.setAttribute('aria-selected',String(g.id===activeGroup));b.addEventListener('click',()=>{activeGroup=g.id;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t===b)));$('filter').style.display=activeGroup==='original'?'':'none';renderCards()});$('tabs').append(b)});
-function renderCards(){const g=groups.find(x=>x.id===activeGroup);$('groupTitle').textContent=g.name;$('groupDesc').textContent=g.description;$('grid').replaceChildren();const query=$('search').value.toLowerCase().trim();items.forEach(x=>{if(x.group!==activeGroup||!(x.title+' '+x.category).toLowerCase().includes(query)||(activeGroup==='original'&&$('filter').value!=='All'&&x.category!==$('filter').value))return;const card=document.createElement('article');card.className='card'+(isCompleted(x.id)?' done':'');const icon=document.createElement('div');icon.className='icon';icon.textContent=x.icon;card.append(icon);const cat=document.createElement('div');cat.className='category';cat.textContent=x.category;card.append(cat);const title=document.createElement('div');title.className='title';title.textContent=x.title;card.append(title);const valid=/^https?:\/\//i.test(x.url);if(valid){const link=document.createElement('a');link.className='btn open-btn';link.href=x.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=x.group==='reference'?'📄 Open PDF':'📖 Open Form';card.append(link)}else{const note=document.createElement('p');note.className='placeholder';note.textContent='⏳ Link not added yet. Edit this topic’s url in the HTML file.';card.append(note)}if(x.group==='reference'){const input=document.createElement('input');input.type='file';input.accept='application/pdf,.pdf';input.className='file-input';input.setAttribute('aria-label','Choose PDF for '+x.title);const view=document.createElement('button');view.className='btn open-btn';view.textContent='📄 View Selected PDF';view.disabled=true;let objectUrl=null;input.addEventListener('change',()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);const file=input.files[0];if(file&&(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf'))){objectUrl=URL.createObjectURL(file);view.disabled=false}else{objectUrl=null;view.disabled=true}});view.addEventListener('click',()=>{if(objectUrl)window.open(objectUrl,'_blank','noopener')});card.append(document.createElement('br'),input,document.createElement('br'),view)}else if(valid){const br=document.createElement('br');card.append(br);const complete=document.createElement('button');complete.className='btn complete-btn';complete.textContent=isCompleted(x.id)?'✓ 100% Completed':'☑ Mark as Completed';complete.disabled=isCompleted(x.id);complete.addEventListener('click',()=>markCompleted(x.id));const cert=document.createElement('button');cert.className='btn cert-btn';cert.textContent=isCompleted(x.id)?'🏆 Certificate':'🔒 Certificate Locked';cert.disabled=!isCompleted(x.id);cert.addEventListener('click',()=>topicCertificate(x));card.append(complete,cert)}$('grid').append(card)})}
+function renderCards(){const g=groups.find(x=>x.id===activeGroup);$('groupTitle').textContent=g.name;$('groupDesc').textContent=g.description;$('grid').replaceChildren();const query=$('search').value.toLowerCase().trim();items.forEach(x=>{if(x.group!==activeGroup||!(x.title+' '+x.category).toLowerCase().includes(query)||(activeGroup==='original'&&$('filter').value!=='All'&&x.category!==$('filter').value))return;const card=document.createElement('article');card.className='card'+(isCompleted(x.id)?' done':'');const icon=document.createElement('div');icon.className='icon';icon.textContent=x.icon;card.append(icon);const cat=document.createElement('div');cat.className='category';cat.textContent=x.category;card.append(cat);const title=document.createElement('div');title.className='title';title.textContent=x.title;card.append(title);const valid=/^https?:\/\//i.test(x.url);if(valid){const link=document.createElement('a');link.className='btn open-btn';link.href=x.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=['primary','secondary'].includes(x.group)?'📄 Open PDF':'📖 Open Resource';card.append(link)}else{const note=document.createElement('p');note.className='placeholder';note.textContent=['primary','secondary','other'].includes(x.group)?'📎 Choose a file below, or add a permanent URL in the HTML.':'⏳ Link not added yet. Edit this topic’s url in the HTML file.';card.append(note)}if(['primary','secondary','other'].includes(x.group)){const input=document.createElement('input');input.type='file';input.accept=x.group==='other'?'*/*':'.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.jpg,.jpeg,.png';input.className='file-input';input.setAttribute('aria-label','Attach file for '+x.title);const view=document.createElement('button');view.className='btn open-btn';view.textContent='📎 Open Attached File';view.disabled=true;let objectUrl=null;input.addEventListener('change',()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);const file=input.files[0];if(file){objectUrl=URL.createObjectURL(file);view.disabled=false}else{objectUrl=null;view.disabled=true}});view.addEventListener('click',()=>{if(objectUrl)window.open(objectUrl,'_blank','noopener')});card.append(document.createElement('br'),input,document.createElement('br'),view)}else if(valid){const br=document.createElement('br');card.append(br);const complete=document.createElement('button');complete.className='btn complete-btn';complete.textContent=isCompleted(x.id)?'✓ 100% Completed':'☑ Mark as Completed';complete.disabled=isCompleted(x.id);complete.addEventListener('click',()=>markCompleted(x.id));const cert=document.createElement('button');cert.className='btn cert-btn';cert.textContent=isCompleted(x.id)?'🏆 Certificate':'🔒 Certificate Locked';cert.disabled=!isCompleted(x.id);cert.addEventListener('click',()=>topicCertificate(x));card.append(complete,cert)}$('grid').append(card)})}
 function markCompleted(id){if(!confirm('Have you finished and submitted this Google Form?\n\nClick OK to mark this topic as completed.'))return;localStorage.setItem('done:'+id,'1');localStorage.setItem('lastStudy',new Date().toISOString());refresh();renderCards();alert('✅ Topic completed! Certificate unlocked.')}
 function refresh(){const list=assess(),completed=list.filter(x=>isCompleted(x.id)).length,total=list.length;$('count').textContent=completed;$('total').textContent=total;$('pct').textContent=(total?Math.round(completed/total*100):0)+'%';const badges=[];if(completed>=1)badges.push('🔰 First Step');if(completed>=3)badges.push('🥉 Beginner Plumber');if(completed>=6)badges.push('🥈 Apprentice Plumber');if(completed>=9)badges.push('🥇 Journeyman Plumber');if(completed>=13)badges.push('🏆 Master Plumber Candidate');$('achievements').replaceChildren();if(badges.length)badges.forEach(s=>{const e=document.createElement('span');e.className='award';e.textContent=s;$('achievements').append(e)});else $('achievements').textContent='No achievements yet. Start reviewing!';$('achCnt').textContent=badges.length;$('masterButton').disabled=!total||completed!==total;$('masterButton').textContent=completed===total&&total?'🏆 Master Certificate':'🔒 Master Certificate';const last=localStorage.getItem('lastStudy');$('streak').textContent='1 Day';if(last){const a=new Date(last),b=new Date();const days=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/86400000);if(days===0)$('streak').textContent='🔥 Active Today';else if(days===1)$('streak').textContent='🔥 2 Day Streak'}}
 function showCertificate(title,description){$('certTitle').textContent=title;$('certName').textContent=$('studentName').value.trim()||'MPLE Review Learner';$('certDescription').textContent=description;$('certNumber').textContent='Certificate No.: MPLE-'+new Date().getFullYear()+'-'+Date.now().toString().slice(-6);$('certDate').textContent='Date Issued: '+new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});$('modal').style.display='block'}
