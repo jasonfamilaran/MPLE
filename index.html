@@ -160,10 +160,34 @@ const items = [
     "id": "preboard-1"
   },
   {
-    "icon": "📄",
-    "title": "Primary Reference PDF 1",
-    "url": "",
-    "category": "PDF Reference",
+    "icon": "📘",
+    "title": "Revised-National-Plumbing-Code-of-the-Philippines",
+    "url": "https://drive.google.com/file/d/19k2dWbkFeWvTAeVjB-S2P-8dRcxbIcIS/view?usp=sharing",
+    "category": "Primary reference",
+    "group": "primary",
+    "id": "reference-1"
+  },
+  {
+    "icon": "📓",
+    "title": "Plumbing Design and Estimate  - Max Fajardo",
+    "url": "https://drive.google.com/file/d/1MfEJZks9RbnT3Et8S5PMaawr_ho9uNgv/view?usp=sharing",
+    "category": "Primary reference",
+    "group": "primary",
+    "id": "reference-1"
+  },
+  {
+    "icon": "📜",
+    "title": "IRR of R.A 1378",
+    "url": "https://drive.google.com/file/d/10kL8GfRHzc7Fdi52iET6CtaUOyXCiLl2/view?usp=sharing",
+    "category": "Primary reference",
+    "group": "primary",
+    "id": "reference-1"
+  },
+  {
+    "icon": "📑",
+    "title": "2025 Code of Ethics",
+    "url": "https://drive.google.com/file/d/1L2SCds_5nbAKmgXByFAC7b4BKf2tpFc-/view?usp=sharing",
+    "category": "Primary reference",
     "group": "primary",
     "id": "reference-1"
   },
@@ -184,7 +208,7 @@ const items = [
     "id": "other-1"
   }
 ];
-  const groups=[{id:'original',name:'Group 1: Original Content',description:'Existing MPLE review topics and Google Forms.'},{id:'mastery',name:'Group 2: Mastery Test',description:'Mastery assessments. Add links when ready.'},{id:'refresher',name:'Group 3: Refresher',description:'Refresher assessments. Add links when ready.'},{id:'preboard',name:'Group 4: Pre-Board',description:'Pre-board examinations. Add links when ready.'},{id:'primary',name:'Group 5: Primary Reference',description:'Primary reference documents and PDFs.'},{id:'secondary',name:'Group 6: Secondary Reference',description:'Secondary reference documents and PDFs.'},{id:'other',name:'Group 7: Other',description:'Other reference documents and files.'}];
+  const groups=[{id:'original',name:'Reviewer',description:'Existing MPLE review topics and Google Forms.'},{id:'mastery',name:'Mastery Test',description:'Mastery assessments. Add links when ready.'},{id:'refresher',name:'Refresher',description:'Refresher assessments. Add links when ready.'},{id:'preboard',name:'Pre-Board',description:'Pre-board examinations. Add links when ready.'},{id:'primary',name:'Primary Reference',description:'Primary reference documents and PDFs.'},{id:'secondary',name:'Secondary Reference',description:'Secondary reference documents and PDFs.'},{id:'other',name:'Other',description:'Other reference documents and files.'}];
 // Preserve progress saved by the previous portal (done0 through done12).
 items.filter(x=>x.group==='original').forEach((x,i)=>{
   if(localStorage.getItem('done'+i)==='1' && localStorage.getItem('done:'+x.id)===null){
