@@ -56,6 +56,22 @@ const items = [
     "id": "original-4"
   },
   {
+    "icon": "🔧",
+    "title": "PIPE MATERIALS 1 : METALLIC PIPES",
+    "url": "https://forms.gle/DjhiaJLiRyytHvZu6",
+    "category": "RNPCP/MAX FAJARDO",
+    "group": "original",
+    "id": "original-4"
+  },
+  {
+    "icon": "🔧",
+    "title": "PIPE MATERIALS 2 : PLASTIC PIPES & PIPE PROTECTION",
+    "url": "https://forms.gle/HJEcKXG29G3ffDqz7",
+    "category": "RNPCP/MAX FAJARDO",
+    "group": "original",
+    "id": "original-4"
+  },
+  {
     "icon": "🚽",
     "title": "PLUMBING FIXTURES",
     "url": "https://forms.gle/BDCvv2oUQBVjVBMY7",
@@ -208,7 +224,7 @@ const items = [
     "id": "other-1"
   }
 ];
-  const groups=[{id:'original',name:'Reviewer',description:'Existing MPLE review topics and Google Forms.'},{id:'mastery',name:'Mastery Test',description:'Mastery assessments. Add links when ready.'},{id:'refresher',name:'Refresher',description:'Refresher assessments. Add links when ready.'},{id:'preboard',name:'Pre-Board',description:'Pre-board examinations. Add links when ready.'},{id:'primary',name:'Primary Reference',description:'Primary reference documents and PDFs.'},{id:'secondary',name:'Secondary Reference',description:'Secondary reference documents and PDFs.'},{id:'other',name:'Other',description:'Other reference documents and files.'}];
+  const groups=[{id:'original',name:'Topics',description:'Existing MPLE review topics and Google Forms.'},{id:'mastery',name:'Mastery',description:'Mastery assessments. Add links when ready.'},{id:'refresher',name:'Refresher',description:'Refresher assessments. Add links when ready.'},{id:'preboard',name:'Pre-Board',description:'Pre-board examinations. Add links when ready.'},{id:'primary',name:'Reviewer',description:'Primary reference documents and PDFs.'},{id:'secondary',name:'Reference',description:'Secondary reference documents and PDFs.'},{id:'other',name:'Other',description:'Other reference documents and files.'}];
 // Preserve progress saved by the previous portal (done0 through done12).
 items.filter(x=>x.group==='original').forEach((x,i)=>{
   if(localStorage.getItem('done'+i)==='1' && localStorage.getItem('done:'+x.id)===null){
