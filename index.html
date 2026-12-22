@@ -55,7 +55,26 @@ body::before {
 <section class="stats"><div class="stat">Completed<br><span id="count">0</span>/<span id="total">0</span></div><div class="stat">Progress<br><span id="pct">0%</span></div><div class="stat">Achievements<br><span id="achCnt">0</span></div><div class="stat">Study Streak<br><span id="streak">1 Day</span></div></section>
 <section class="panel"><h3>🏆 Achievement Center</h3><div id="achievements">No achievements yet. Start reviewing!</div><br><button id="masterButton" class="master-btn" disabled>🔒 Master Certificate</button></section>
 <nav class="tabs" aria-label="Review groups" id="tabs"></nav><div class="group-heading"><h2 id="groupTitle"></h2><p id="groupDesc"></p></div><main id="grid" class="grid"></main>
-<section class="panel"><h3>📝 Study Notes</h3><textarea id="notes" placeholder="Write your study notes here..."></textarea></section><section class="panel"><h3>⚙️ Portal Settings</h3><p>Manage your review progress. Your study notes are saved in this browser.</p><button id="resetProgress" class="btn reset-btn">🔄 Reset Progress</button><button id="resetAll" class="btn reset-all-btn">🗑️ Reset All Data</button></section>
+<section class="panel"><h3>📝 Study Notes</h3><textarea id="notes" placeholder="Write your study notes here..."></textarea></section><!-- COMMENTS AND REQUESTS -->
+<section class="panel">
+  <h3>💬 Comments & Requests</h3>
+
+  <p>
+    Have suggestions, questions, or requests
+    for additional MPLE review materials?
+    We'd love to hear from you!
+  </p>
+
+  <a
+    href="https://forms.gle/PrqNFPskyCadcNu7A"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn open-btn"
+  >
+    📨 Submit Comment or Request
+  </a>
+</section>
+<section class="panel"><h3>⚙️ Portal Settings</h3><p>Manage your review progress. Your study notes are saved in this browser.</p><button id="resetProgress" class="btn reset-btn">🔄 Reset Progress</button><button id="resetAll" class="btn reset-all-btn">🗑️ Reset All Data</button></section>
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="certTitle"><div class="certificate"><h1 id="certTitle"></h1><h2 id="certName"></h2><p id="certDescription"></p><p id="certNumber"></p><p id="certDate"></p><br><p><strong>MPLE REVIEW PORTAL</strong><br>Master Plumbing Licensure Examination Review</p><br><p>_______________________________<br>Program Administrator</p><button id="printCert" class="btn open-btn">🖨️ Print / Save PDF</button><button id="closeCert" class="btn cert-btn">Close</button></div></div>
 <footer><strong>MPLE Review Portal</strong> © 2026–2027<br>Created by: <strong>Engr. Jason Familaran</strong><br>For educational and review purposes.</footer>
 <script>
