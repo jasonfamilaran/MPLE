@@ -51,7 +51,42 @@ body::before {
   ">
     February 22, 2027 | Philippine Time
   </div>
-</div><div class="controls"><input id="studentName" aria-label="Learner name" placeholder="Enter Learner Name"><input id="search" aria-label="Search topics" placeholder="🔍 Search topic..."><select id="filter" aria-label="Filter categories"><option value="All">All Categories</option></select></div></header>
+</div>
+<!-- MPLE VISITOR COUNTERS -->
+<div style="
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:10px auto;
+  max-width:420px;
+  font-family:Arial,sans-serif;
+">
+  <div style="
+    background:#003366;
+    border:1px solid #ffd700;
+    border-radius:8px;
+    padding:8px 15px;
+    color:white;
+    font-size:14px;
+  ">
+    🟢 Online Now:
+    <strong id="onlineUsers">...</strong>
+  </div>
+
+  <div style="
+    background:#003366;
+    border:1px solid #ffd700;
+    border-radius:8px;
+    padding:8px 15px;
+    color:white;
+    font-size:14px;
+  ">
+    👥 Total Visitors:
+    <strong id="totalVisitors">...</strong>
+  </div>
+</div>
+<div class="controls"><input id="studentName" aria-label="Learner name" placeholder="Enter Learner Name"><input id="search" aria-label="Search topics" placeholder="🔍 Search topic..."><select id="filter" aria-label="Filter categories"><option value="All">All Categories</option></select></div></header>
 <section class="stats"><div class="stat">Completed<br><span id="count">0</span>/<span id="total">0</span></div><div class="stat">Progress<br><span id="pct">0%</span></div><div class="stat">Achievements<br><span id="achCnt">0</span></div><div class="stat">Study Streak<br><span id="streak">1 Day</span></div></section>
 <section class="panel"><h3>🏆 Achievement Center</h3><div id="achievements">No achievements yet. Start reviewing!</div><br><button id="masterButton" class="master-btn" disabled>🔒 Master Certificate</button></section>
 <nav class="tabs" aria-label="Review groups" id="tabs"></nav><div class="group-heading"><h2 id="groupTitle"></h2><p id="groupDesc"></p></div><main id="grid" class="grid"></main>
@@ -342,6 +377,122 @@ $('resetProgress').addEventListener('click',()=>{if(!confirm('Reset completed to
   updateCountdown();
   setInterval(updateCountdown, 1000);
 })();
+</script>
+
+<!-- FIREBASE LIVE VISITOR COUNTERS -->
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import { getAuth, signInAnonymously, onAuthStateChanged } from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+  getDatabase,
+  ref,
+  push,
+  set,
+  onValue,
+  onDisconnect,
+  runTransaction
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+  apiKey: "AIzaSyCAermERDKBmmL8EdxbYIxypIZGZrH2Mmo",
+  authDomain: "mple-review-portal.firebaseapp.com",
+  databaseURL: "https://mple-review-portal-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "mple-review-portal",
+  storageBucket: "mple-review-portal.firebasestorage.app",
+  messagingSenderId: "600892159701",
+  appId: "1:600892159701:web:eb9503a70036221ef9945c"
+};
+
+// INITIALIZE FIREBASE
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const onlineDisplay = document.getElementById("onlineUsers");
+const visitorsDisplay = document.getElementById("totalVisitors");
+
+let started = false;
+
+// AUTHENTICATE VISITOR
+onAuthStateChanged(auth, async (user) => {
+
+  if (!user || started) return;
+
+  started = true;
+
+  const uid = user.uid;
+
+  // TOTAL VISITORS
+  const visitorRef = ref(db, "visits/" + uid);
+
+  try {
+    await runTransaction(visitorRef, current => {
+      if (current === null) return true;
+      return;
+    }, { applyLocally: false });
+  } catch (error) {
+    console.error("Visitor registration:", error);
+  }
+
+  // COUNT TOTAL VISITORS
+  onValue(ref(db, "visits"), snapshot => {
+    visitorsDisplay.textContent =
+      snapshot.exists()
+        ? snapshot.size
+        : 0;
+  }, error => {
+    console.error("Visitor count:", error);
+    visitorsDisplay.textContent = "Unavailable";
+  });
+
+  // TRACK ONLINE CONNECTIONS
+  const connectedRef = ref(db, ".info/connected");
+
+  onValue(connectedRef, async snapshot => {
+
+    if (snapshot.val() !== true) return;
+
+    const connectionRef = push(ref(db, "presence/" + uid));
+
+    try {
+      await onDisconnect(connectionRef).remove();
+      await set(connectionRef, true);
+    } catch (error) {
+      console.error("Online presence:", error);
+    }
+  });
+
+  // COUNT ONLINE CONNECTIONS
+  onValue(ref(db, "presence"), snapshot => {
+
+    let count = 0;
+
+    snapshot.forEach(userSnapshot => {
+      count += userSnapshot.size;
+    });
+
+    onlineDisplay.textContent = count;
+
+  }, error => {
+    console.error("Online count:", error);
+    onlineDisplay.textContent = "Unavailable";
+  });
+
+});
+
+// SIGN IN ANONYMOUSLY
+signInAnonymously(auth).catch(error => {
+  console.error("Firebase authentication:", error);
+  onlineDisplay.textContent = "Unavailable";
+  visitorsDisplay.textContent = "Unavailable";
+});
+
 </script>
 
 </body>
