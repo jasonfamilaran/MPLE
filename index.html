@@ -13,8 +13,232 @@ body {
 
 body::before {
   display: none;
+}
+/* TRANSPARENT PIPE WITH FLOWING WATER */
+.pipe {
+  height: 16px;
+  max-width: 900px;
+  margin: 20px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+
+  /* Transparent glass pipe */
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.65) 0%,
+    rgba(180,230,255,0.15) 25%,
+    rgba(100,200,255,0.12) 70%,
+    rgba(255,255,255,0.55) 100%
+  );
+
+  border: 1px solid rgba(200,240,255,0.75);
+
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,0.5),
+    inset 0 -2px 4px rgba(0,100,180,0.4),
+    0 0 8px rgba(0,200,255,0.3);
+}
+
+/* FLOWING BLUE WATER */
+.pipe::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: -45%;
+  width: 45%;
+  height: auto;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0,180,255,0.35),
+    rgba(0,220,255,0.9),
+    rgba(120,240,255,0.9),
+    rgba(0,180,255,0.35),
+    transparent
+  );
+
+  border-radius: 20px;
+
+  box-shadow: 0 0 12px rgba(0,220,255,0.6);
+
+  animation: waterFlow 3s linear infinite;
+}
+
+@keyframes waterFlow {
+  from { left: -45%; }
+  to { left: 100%; }
+}/* TRANSPARENT PLUMBING SYSTEM */
+.plumbing-system {
+  position: relative;
+  max-width: 900px;
+  height: 65px;
+  margin: 15px auto;
+  display: flex;
+  align-items: center;
+}
+
+/* MAIN TRANSPARENT PIPE */
+.glass-pipe {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(200,240,255,.8);
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.6),
+    rgba(120,210,255,.12) 35%,
+    rgba(80,190,255,.15) 65%,
+    rgba(255,255,255,.55)
+  );
+
+  box-shadow:
+    inset 0 3px 5px rgba(255,255,255,.5),
+    inset 0 -3px 5px rgba(0,100,180,.4),
+    0 0 10px rgba(0,200,255,.3);
+}
+
+/* FLOWING WATER */
+.flowing-water {
+  position: absolute;
+  inset: 4px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0,160,255,.25) 0px,
+    rgba(0,220,255,.85) 35px,
+    rgba(120,240,255,.95) 70px,
+    rgba(0,160,255,.25) 110px
+  );
+
+  background-size: 220px 100%;
+  animation: waterMovement 2s linear infinite;
+}
+
+@keyframes waterMovement {
+  from { background-position: 0 0; }
+  to { background-position: 220px 0; }
+}
+
+/* TRANSPARENT PIPE COUPLINGS */
+.pipe-coupling {
+  position: absolute;
+  width: 35px;
+  height: 30px;
+  top: 17px;
+  border: 2px solid rgba(220,245,255,.85);
+  border-radius: 6px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.65),
+    rgba(100,200,255,.15),
+    rgba(255,255,255,.5)
+  );
+
+  box-shadow: 0 0 8px rgba(0,200,255,.3);
+}
+
+.coupling-left {
+  left: 25%;
+}
+
+.coupling-right {
+  right: 25%;
+}
+
+/* VALVE ASSEMBLY */
+.pipe-valve {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 65px;
+  height: 65px;
+}
+
+/* VALVE BODY */
+.valve-body {
+  position: absolute;
+  bottom: 14px;
+  left: 8px;
+  width: 50px;
+  height: 32px;
+  border: 2px solid rgba(220,245,255,.9);
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.7),
+    rgba(80,190,255,.2),
+    rgba(255,255,255,.55)
+  );
+
+  box-shadow: 0 0 10px rgba(0,200,255,.35);
+}
+
+/* VALVE STEM */
+.valve-stem {
+  position: absolute;
+  top: 10px;
+  left: 30px;
+  width: 6px;
+  height: 22px;
+  background: linear-gradient(#eee,#777,#ddd);
+  border-radius: 3px;
+}
+
+/* VALVE HANDLE */
+.valve-handle {
+  position: absolute;
+  top: 3px;
+  left: 13px;
+  width: 40px;
+  height: 10px;
+  border: 2px solid #c8eaff;
+  border-radius: 20px;
+  background: linear-gradient(#dff7ff,#6ba9c9);
+  box-shadow: 0 0 6px rgba(0,220,255,.4);
+}
+
+@media (max-width:600px) {
+  .plumbing-system {
+    margin: 12px 15px;
+  }
+
+  .pipe-coupling {
+    width: 25px;
+  }
+
+  .pipe-valve {
+    transform: translateX(-50%) scale(.85);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .flowing-water {
+    animation:none;
+  }
 }</style></head><body>
-<header class="hero"><h1>MPLE REVIEW PORTAL</h1><p class="subtitle">Master Plumbing Licensure Examination Review - February 2027 MPLE Exam</p><div class="pipe"></div><!-- COMPACT MPLE 2027 COUNTDOWN -->
+<header class="hero"><h1>MPLE REVIEW PORTAL</h1><p class="subtitle">Master Plumbing Licensure Examination Review - February 2027 MPLE Exam</p><!-- TRANSPARENT PLUMBING SYSTEM -->
+<div class="plumbing-system" aria-hidden="true">
+  <div class="glass-pipe">
+    <div class="flowing-water"></div>
+  </div>
+
+  <div class="pipe-coupling coupling-left"></div>
+  <div class="pipe-coupling coupling-right"></div>
+
+  <div class="pipe-valve">
+    <div class="valve-handle"></div>
+    <div class="valve-stem"></div>
+    <div class="valve-body"></div>
+  </div>
+</div><!-- COMPACT MPLE 2027 COUNTDOWN -->
 <div id="mple-countdown" style="
   background:linear-gradient(135deg,#003366,#0055aa);
   color:white;
