@@ -39,6 +39,31 @@ body::before {
 .end-valve-handle{position:absolute;left:13px;top:4px;width:52px;height:12px;border:3px solid #d6f6ff;border-radius:20px;background:#62b9dc;box-shadow:0 0 6px #00cfff88}
 @media(max-width:600px){.plumbing-system{height:116px}.pressure-gauge{left:29%}.temperature-gauge{left:56%}.pressure-gauge,.temperature-gauge{transform:scale(.78);transform-origin:top left}.left-faucet{transform:scale(.76);transform-origin:left center}.end-valve{transform:scale(.76);transform-origin:right center}}
 @media(prefers-reduced-motion:reduce){.flowing-water,.water-drop{animation:none}}
+
+/* Firebase live announcements */
+.announcement-panel{max-width:900px;margin:16px auto;padding:17px;background:linear-gradient(135deg,#0b3157,#0b233d);border:1px solid #d6b33d;border-radius:14px;color:#eefaff}
+.announcement-panel h2{font-size:1.25rem;color:#ffd966;margin:0 0 8px}
+.announcement-panel .hint{color:#b9eefa;font-size:.88rem;margin:0 0 12px}
+.announcement-list{display:grid;gap:10px}
+.announcement-card{border:1px solid #32698d;border-radius:10px;padding:12px;background:#0d2947;text-align:left;overflow-wrap:anywhere}
+.announcement-card.pinned{border-color:#e7c34e;background:#173653}
+.announcement-card h3{margin:5px 0;color:#fff;font-size:1rem}
+.announcement-card p{white-space:pre-wrap;margin:7px 0;line-height:1.5}
+.announcement-card small{color:#b9eefa}
+.announcement-card a{color:#8ce9ff;display:inline-block;margin-top:6px}
+.announcement-tag{font-size:.77rem;font-weight:bold;color:#ffe28a}
+.announcement-admin{margin-top:14px;border-top:1px solid #355b78;padding-top:12px;text-align:left}
+.announcement-admin summary{cursor:pointer;color:#ffe28a;font-weight:600}
+.announcement-admin form{display:grid;gap:9px;margin:12px 0}
+.announcement-admin label{display:grid;gap:4px;font-size:.88rem;color:#d4edff}
+.announcement-admin input:not([type=checkbox]),.announcement-admin textarea{width:100%;padding:10px;background:#091d32;color:white;border:1px solid #5b9fc1;border-radius:8px;min-width:0}
+.announcement-admin textarea{height:90px}
+.announcement-admin button,.announcement-actions button{border:1px solid #ffd966;border-radius:8px;background:#134b79;color:white;padding:8px 12px;cursor:pointer}
+.announcement-admin button:disabled{opacity:.55;cursor:wait}
+.announcement-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.announcement-admin [hidden]{display:none!important}
+.announcement-status{color:#ffe28a;font-size:.85rem;min-height:1em}
+@media(max-width:600px){.announcement-panel{margin:12px;padding:13px}}
 </style></head><body>
 <header class="hero"><h1>MPLE REVIEW PORTAL</h1><p class="subtitle">Master Plumbing Licensure Examination Review - February 2027 MPLE Exam</p><!-- MPLE TRANSPARENT PLUMBING SYSTEM -->
 <div class="plumbing-system" aria-hidden="true">
@@ -155,6 +180,35 @@ body::before {
   </div>
 </div>
 <div class="controls"><input id="studentName" aria-label="Learner name" placeholder="Enter Learner Name"><input id="search" aria-label="Search topics" placeholder="🔍 Search topic..."><select id="filter" aria-label="Filter categories"><option value="All">All Categories</option></select></div></header>
+
+<!-- LIVE FIREBASE ANNOUNCEMENTS -->
+<section class="announcement-panel" aria-labelledby="announcementTitle">
+  <h2 id="announcementTitle">📢 MPLE Portal Announcements</h2>
+  <p class="hint">Important review updates, notices and new learning materials.</p>
+  <div id="announcementList" class="announcement-list" aria-live="polite">Connecting to announcements...</div>
+  <details class="announcement-admin" id="announcementAdmin">
+    <summary>🔐 Administrator announcements</summary>
+    <p class="hint">Administrator access only. Sign in to publish, edit, pin or remove notices.</p>
+    <form id="announcementLogin">
+      <label>Admin email <input id="adminEmail" type="email" autocomplete="username" required></label>
+      <label>Password <input id="adminPassword" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in as administrator</button>
+    </form>
+    <div id="announcementEditor" hidden>
+      <p>Signed in as <strong id="adminIdentity"></strong> <button id="adminSignOut" type="button">Sign out</button></p>
+      <form id="announcementForm">
+        <input type="hidden" id="announcementEditId">
+        <label>Title <input id="announcementHeading" maxlength="120" required></label>
+        <label>Message <textarea id="announcementMessage" maxlength="2000" required></textarea></label>
+        <label>Optional HTTPS link <input id="announcementLink" type="url" placeholder="https://..."></label>
+        <label><span><input id="announcementPinned" type="checkbox"> 📌 Pin as important</span></label>
+        <button id="announcementPublish" type="submit">Publish announcement</button>
+        <button id="announcementCancel" type="button">Cancel editing</button>
+      </form>
+    </div>
+    <p id="announcementStatus" class="announcement-status" role="status"></p>
+  </details>
+</section>
 <section class="stats"><div class="stat">Completed<br><span id="count">0</span>/<span id="total">0</span></div><div class="stat">Progress<br><span id="pct">0%</span></div><div class="stat">Achievements<br><span id="achCnt">0</span></div><div class="stat">Study Streak<br><span id="streak">1 Day</span></div></section>
 <section class="panel"><h3>🏆 Achievement Center</h3><div id="achievements">No achievements yet. Start reviewing!</div><br><button id="masterButton" class="master-btn" disabled>🔒 Master Certificate</button></section>
 <nav class="tabs" aria-label="Review groups" id="tabs"></nav><div class="group-heading"><h2 id="groupTitle"></h2><p id="groupDesc"></p></div><main id="grid" class="grid"></main>
@@ -563,5 +617,127 @@ signInAnonymously(auth).catch(error => {
 
 </script>
 
+
+<!-- LIVE ANNOUNCEMENTS: separate admin Firebase app preserves anonymous visitor counters -->
+<script type="module">
+import { initializeApp, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getDatabase, ref, onValue, push, set, update, remove, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+const adminUID = "xjJshYM3wQfSlv0hMg6JUsGK6r33";
+const config = {
+  apiKey: "AIzaSyCAermERDKBmmL8EdxbYIxypIZGZrH2Mmo",
+  authDomain: "mple-review-portal.firebaseapp.com",
+  databaseURL: "https://mple-review-portal-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "mple-review-portal",
+  storageBucket: "mple-review-portal.firebasestorage.app",
+  messagingSenderId: "600892159701",
+  appId: "1:600892159701:web:eb9503a70036221ef9945c"
+};
+const adminApp = initializeApp(config, "mple-announcement-admin");
+const adminAuth = getAuth(adminApp);
+const adminDb = getDatabase(adminApp);
+const $a = id => document.getElementById(id);
+const list = $a("announcementList");
+const status = message => { $a("announcementStatus").textContent = message; };
+let currentAnnouncements = {};
+let adminAllowed = false;
+const dateText = timestamp => typeof timestamp === "number"
+  ? new Date(timestamp).toLocaleString("en-PH", {timeZone:"Asia/Manila",dateStyle:"medium",timeStyle:"short"})
+  : "Date pending";
+const safeLink = value => {
+  try { const url = new URL(value); return url.protocol === "https:" ? url.href : ""; }
+  catch { return ""; }
+};
+function resetEditor(){
+  $a("announcementForm").reset();
+  $a("announcementEditId").value = "";
+  $a("announcementPublish").textContent = "Publish announcement";
+}
+function renderAnnouncements(){
+  list.replaceChildren();
+  const records = Object.entries(currentAnnouncements).filter(([,v]) => v && typeof v.title === "string" && typeof v.message === "string");
+  records.sort((a,b) => Number(Boolean(b[1].pinned))-Number(Boolean(a[1].pinned)) || (Number(b[1].createdAt)||0)-(Number(a[1].createdAt)||0));
+  if(!records.length){ list.textContent = "No announcements yet. Check back for updates."; return; }
+  for(const [id,v] of records.slice(0,30)){
+    const card=document.createElement("article");card.className="announcement-card"+(v.pinned?" pinned":"");
+    if(v.pinned){const pin=document.createElement("div");pin.className="announcement-tag";pin.textContent="📌 PINNED NOTICE";card.append(pin);}
+    const title=document.createElement("h3");title.textContent=v.title;
+    const date=document.createElement("small");date.textContent="📅 "+dateText(v.createdAt);
+    const body=document.createElement("p");body.textContent=v.message;
+    card.append(title,date,body);
+    const link=safeLink(v.link);
+    if(link){const a=document.createElement("a");a.href=link;a.target="_blank";a.rel="noopener noreferrer";a.textContent="🔗 Open related resource";card.append(a);}
+    if(adminAllowed){
+      const actions=document.createElement("div");actions.className="announcement-actions";
+      const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";
+      edit.addEventListener("click",()=>{
+        $a("announcementEditId").value=id;$a("announcementHeading").value=v.title;
+        $a("announcementMessage").value=v.message;$a("announcementLink").value=v.link||"";
+        $a("announcementPinned").checked=Boolean(v.pinned);
+        $a("announcementPublish").textContent="Save changes";
+        $a("announcementAdmin").open=true;
+        $a("announcementHeading").focus();
+      });
+      const del=document.createElement("button");del.type="button";del.textContent="Delete";
+      del.addEventListener("click",async()=>{
+        if(!confirm("Delete this announcement permanently?"))return;
+        try{await remove(ref(adminDb,"announcements/"+id));status("Announcement deleted.");}
+        catch(e){status("Delete failed: "+e.message);}
+      });
+      actions.append(edit,del);card.append(actions);
+    }
+    list.append(card);
+  }
+}
+// Anonymous public visitor auth is maintained by the original Firebase module.
+// This secondary app signs in only when the administrator explicitly requests it.
+const visitorDb=getDatabase(getApp());
+onValue(ref(visitorDb,"announcements"),snap=>{
+  currentAnnouncements=snap.val()||{};
+  renderAnnouncements();
+},error=>{list.textContent="Announcements unavailable. Please try again later.";console.error("Announcements:",error);});
+onAuthStateChanged(adminAuth,user=>{
+  adminAllowed=Boolean(user && user.uid===adminUID);
+  $a("announcementLogin").hidden=Boolean(user);
+  $a("announcementEditor").hidden=!adminAllowed;
+  $a("adminIdentity").textContent=adminAllowed?user.email:"";
+  if(user && !adminAllowed){status("This account is not authorized to manage announcements.");}
+  else if(adminAllowed){status("Administrator access enabled.");}
+  else{status("");resetEditor();}
+  renderAnnouncements();
+});
+$a("announcementLogin").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const button=e.currentTarget.querySelector("button");button.disabled=true;
+  try{
+    await setPersistence(adminAuth,browserSessionPersistence);
+    await signInWithEmailAndPassword(adminAuth,$a("adminEmail").value.trim(),$a("adminPassword").value);
+    $a("adminPassword").value="";
+  }catch(error){status("Sign-in failed. Check your credentials and authorized account.");console.error(error);}
+  finally{button.disabled=false;}
+});
+$a("adminSignOut").addEventListener("click",async()=>{await signOut(adminAuth);status("Signed out.");});
+$a("announcementCancel").addEventListener("click",resetEditor);
+$a("announcementForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!adminAllowed){status("Administrator sign-in required.");return;}
+  const title=$a("announcementHeading").value.trim();
+  const message=$a("announcementMessage").value.trim();
+  const raw=$a("announcementLink").value.trim();
+  const link=raw?safeLink(raw):"";
+  if(!title||!message||title.length>120||message.length>2000){status("Enter a title and message within the limits.");return;}
+  if(raw&&!link){status("Only valid HTTPS links are allowed.");return;}
+  const id=$a("announcementEditId").value;
+  const data={title,message,link,pinned:$a("announcementPinned").checked};
+  const button=$a("announcementPublish");button.disabled=true;
+  try{
+    if(id){await update(ref(adminDb,"announcements/"+id),data);status("Announcement updated.");}
+    else{await set(push(ref(adminDb,"announcements")),{...data,createdAt:serverTimestamp()});status("Announcement published.");}
+    resetEditor();
+  }catch(error){status("Save failed: "+error.message);console.error(error);}
+  finally{button.disabled=false;}
+});
+</script>
 </body>
 </html>
