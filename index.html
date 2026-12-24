@@ -14,231 +14,75 @@ body {
 body::before {
   display: none;
 }
-/* TRANSPARENT PIPE WITH FLOWING WATER */
-.pipe {
-  height: 16px;
-  max-width: 900px;
-  margin: 20px auto;
-  position: relative;
-  overflow: hidden;
-  border-radius: 20px;
-
-  /* Transparent glass pipe */
-  background: linear-gradient(
-    to bottom,
-    rgba(255,255,255,0.65) 0%,
-    rgba(180,230,255,0.15) 25%,
-    rgba(100,200,255,0.12) 70%,
-    rgba(255,255,255,0.55) 100%
-  );
-
-  border: 1px solid rgba(200,240,255,0.75);
-
-  box-shadow:
-    inset 0 2px 3px rgba(255,255,255,0.5),
-    inset 0 -2px 4px rgba(0,100,180,0.4),
-    0 0 8px rgba(0,200,255,0.3);
-}
-
-/* FLOWING BLUE WATER */
-.pipe::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: -45%;
-  width: 45%;
-  height: auto;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0,180,255,0.35),
-    rgba(0,220,255,0.9),
-    rgba(120,240,255,0.9),
-    rgba(0,180,255,0.35),
-    transparent
-  );
-
-  border-radius: 20px;
-
-  box-shadow: 0 0 12px rgba(0,220,255,0.6);
-
-  animation: waterFlow 3s linear infinite;
-}
-
-@keyframes waterFlow {
-  from { left: -45%; }
-  to { left: 100%; }
-}/* TRANSPARENT PLUMBING SYSTEM */
-.plumbing-system {
-  position: relative;
-  max-width: 900px;
-  height: 65px;
-  margin: 15px auto;
-  display: flex;
-  align-items: center;
-}
-
-/* MAIN TRANSPARENT PIPE */
-.glass-pipe {
-  position: relative;
-  width: 100%;
-  height: 22px;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 2px solid rgba(200,240,255,.8);
-
-  background: linear-gradient(
-    to bottom,
-    rgba(255,255,255,.6),
-    rgba(120,210,255,.12) 35%,
-    rgba(80,190,255,.15) 65%,
-    rgba(255,255,255,.55)
-  );
-
-  box-shadow:
-    inset 0 3px 5px rgba(255,255,255,.5),
-    inset 0 -3px 5px rgba(0,100,180,.4),
-    0 0 10px rgba(0,200,255,.3);
-}
-
-/* FLOWING WATER */
-.flowing-water {
-  position: absolute;
-  inset: 4px 0;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(0,160,255,.25) 0px,
-    rgba(0,220,255,.85) 35px,
-    rgba(120,240,255,.95) 70px,
-    rgba(0,160,255,.25) 110px
-  );
-
-  background-size: 220px 100%;
-  animation: waterMovement 2s linear infinite;
-}
-
-@keyframes waterMovement {
-  from { background-position: 0 0; }
-  to { background-position: 220px 0; }
-}
-
-/* TRANSPARENT PIPE COUPLINGS */
-.pipe-coupling {
-  position: absolute;
-  width: 35px;
-  height: 30px;
-  top: 17px;
-  border: 2px solid rgba(220,245,255,.85);
-  border-radius: 6px;
-
-  background: linear-gradient(
-    to bottom,
-    rgba(255,255,255,.65),
-    rgba(100,200,255,.15),
-    rgba(255,255,255,.5)
-  );
-
-  box-shadow: 0 0 8px rgba(0,200,255,.3);
-}
-
-.coupling-left {
-  left: 25%;
-}
-
-.coupling-right {
-  right: 25%;
-}
-
-/* VALVE ASSEMBLY */
-.pipe-valve {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  width: 65px;
-  height: 65px;
-}
-
-/* VALVE BODY */
-.valve-body {
-  position: absolute;
-  bottom: 14px;
-  left: 8px;
-  width: 50px;
-  height: 32px;
-  border: 2px solid rgba(220,245,255,.9);
-  border-radius: 10px;
-
-  background: linear-gradient(
-    135deg,
-    rgba(255,255,255,.7),
-    rgba(80,190,255,.2),
-    rgba(255,255,255,.55)
-  );
-
-  box-shadow: 0 0 10px rgba(0,200,255,.35);
-}
-
-/* VALVE STEM */
-.valve-stem {
-  position: absolute;
-  top: 10px;
-  left: 30px;
-  width: 6px;
-  height: 22px;
-  background: linear-gradient(#eee,#777,#ddd);
-  border-radius: 3px;
-}
-
-/* VALVE HANDLE */
-.valve-handle {
-  position: absolute;
-  top: 3px;
-  left: 13px;
-  width: 40px;
-  height: 10px;
-  border: 2px solid #c8eaff;
-  border-radius: 20px;
-  background: linear-gradient(#dff7ff,#6ba9c9);
-  box-shadow: 0 0 6px rgba(0,220,255,.4);
-}
-
-@media (max-width:600px) {
-  .plumbing-system {
-    margin: 12px 15px;
-  }
-
-  .pipe-coupling {
-    width: 25px;
-  }
-
-  .pipe-valve {
-    transform: translateX(-50%) scale(.85);
-  }
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .flowing-water {
-    animation:none;
-  }
-}</style></head><body>
-<header class="hero"><h1>MPLE REVIEW PORTAL</h1><p class="subtitle">Master Plumbing Licensure Examination Review - February 2027 MPLE Exam</p><!-- TRANSPARENT PLUMBING SYSTEM -->
+/* Decorative transparent plumbing assembly: not live instrument readings */
+.plumbing-system{position:relative;width:calc(100% - 28px);max-width:900px;height:122px;margin:10px auto 16px;isolation:isolate}
+.glass-pipe{position:absolute;left:7%;right:7%;top:72px;height:23px;border:2px solid rgba(220,249,255,.9);border-radius:16px;overflow:hidden;background:linear-gradient(to bottom,rgba(255,255,255,.7),rgba(89,194,235,.12) 35%,rgba(24,133,202,.24) 70%,rgba(255,255,255,.65));box-shadow:inset 0 3px 4px #ffffff80,inset 0 -3px 5px #0079b988,0 0 12px #00cfff55}
+.flowing-water{position:absolute;inset:4px 0;background:repeating-linear-gradient(100deg,#008de9aa 0px,#27e4ffdd 30px,#b7faffee 45px,#008de9aa 85px);background-size:180px 100%;animation:waterMovement 2s linear infinite}
+@keyframes waterMovement{to{background-position:180px 0}}
+.left-faucet{position:absolute;left:0;top:50px;width:75px;height:65px;z-index:4}
+.faucet-body{position:absolute;left:28px;top:21px;width:48px;height:25px;border:2px solid #e5faff;border-radius:9px;background:linear-gradient(#f2ffffcc,#5ab5dc77,#e6ffff99);box-shadow:0 0 8px #00cfff66}
+.faucet-handle{position:absolute;left:45px;top:7px;width:29px;height:9px;border:2px solid #e5faff;border-radius:8px;background:#72c6e8;box-shadow:0 0 5px #00dfff77}
+.faucet-handle:after{content:'';position:absolute;left:12px;top:6px;width:5px;height:10px;background:#b9eafa}
+.faucet-spout{position:absolute;left:13px;top:28px;width:24px;height:30px;border-left:8px solid #bcecff;border-bottom:8px solid #bcecff;border-radius:0 0 0 12px;filter:drop-shadow(0 0 3px #00dfff)}
+.water-drop{position:absolute;left:13px;top:60px;width:10px;height:14px;border-radius:55% 55% 65% 65%;background:linear-gradient(#c6faff,#00aaff);animation:dripping 1.6s ease-in infinite}
+@keyframes dripping{0%{opacity:0;transform:translateY(0) scale(1)}30%{opacity:1}100%{opacity:0;transform:translateY(24px) scale(1)}}
+.pressure-gauge,.temperature-gauge{position:absolute;top:13px;width:56px;height:83px;z-index:3}
+.pressure-gauge{left:33%}.temperature-gauge{left:61%}
+.gauge-face{position:relative;width:54px;height:54px;border-radius:50%;border:4px solid #d7f5ff;background:radial-gradient(circle at 35% 30%,#fff,#c4e7f6 75%);box-shadow:0 0 9px #00cfff88,inset 0 0 5px #007dbb66;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.gauge-face span{font-size:11px;font-weight:800;color:#063b62}
+.gauge-needle,.temp-needle{position:absolute;width:3px;height:19px;left:22px;top:7px;background:#f43e4c;transform-origin:bottom center;border-radius:3px}
+.gauge-needle{transform:rotate(42deg)}.temp-needle{transform:rotate(-35deg)}
+.gauge-stem{position:absolute;left:23px;top:52px;width:8px;height:22px;background:linear-gradient(90deg,#668da4,#efffff,#668da4);border:1px solid #c1edff}
+.end-valve{position:absolute;right:0;top:38px;width:78px;height:66px;z-index:4}
+.end-valve-body{position:absolute;left:5px;bottom:5px;width:68px;height:29px;border:2px solid #dff8ff;border-radius:9px;background:linear-gradient(#f5ffffcc,#64b8e077,#f5ffffbb);box-shadow:0 0 8px #00cfff77}
+.end-valve-stem{position:absolute;left:35px;top:12px;width:8px;height:29px;background:linear-gradient(90deg,#728ca0,#f4ffff,#728ca0)}
+.end-valve-handle{position:absolute;left:13px;top:4px;width:52px;height:12px;border:3px solid #d6f6ff;border-radius:20px;background:#62b9dc;box-shadow:0 0 6px #00cfff88}
+@media(max-width:600px){.plumbing-system{height:116px}.pressure-gauge{left:29%}.temperature-gauge{left:56%}.pressure-gauge,.temperature-gauge{transform:scale(.78);transform-origin:top left}.left-faucet{transform:scale(.76);transform-origin:left center}.end-valve{transform:scale(.76);transform-origin:right center}}
+@media(prefers-reduced-motion:reduce){.flowing-water,.water-drop{animation:none}}
+</style></head><body>
+<header class="hero"><h1>MPLE REVIEW PORTAL</h1><p class="subtitle">Master Plumbing Licensure Examination Review - February 2027 MPLE Exam</p><!-- MPLE TRANSPARENT PLUMBING SYSTEM -->
 <div class="plumbing-system" aria-hidden="true">
+
+  <!-- TRANSPARENT PIPE -->
   <div class="glass-pipe">
     <div class="flowing-water"></div>
   </div>
 
-  <div class="pipe-coupling coupling-left"></div>
-  <div class="pipe-coupling coupling-right"></div>
-
-  <div class="pipe-valve">
-    <div class="valve-handle"></div>
-    <div class="valve-stem"></div>
-    <div class="valve-body"></div>
+  <!-- LEFT FAUCET -->
+  <div class="left-faucet">
+    <div class="faucet-handle"></div>
+    <div class="faucet-body"></div>
+    <div class="faucet-spout"></div>
+    <div class="water-drop"></div>
   </div>
-</div><!-- COMPACT MPLE 2027 COUNTDOWN -->
+
+  <!-- PRESSURE GAUGE -->
+  <div class="pressure-gauge">
+    <div class="gauge-face">
+      <span>PSI</span>
+      <div class="gauge-needle"></div>
+    </div>
+    <div class="gauge-stem"></div>
+  </div>
+
+  <!-- TEMPERATURE GAUGE -->
+  <div class="temperature-gauge">
+    <div class="gauge-face">
+      <span>°C</span>
+      <div class="temp-needle"></div>
+    </div>
+    <div class="gauge-stem"></div>
+  </div>
+
+  <!-- RIGHT END VALVE -->
+  <div class="end-valve">
+    <div class="end-valve-handle"></div>
+    <div class="end-valve-stem"></div>
+    <div class="end-valve-body"></div>
+  </div>
+
+</div>
+<!-- COMPACT MPLE 2027 COUNTDOWN -->
 <div id="mple-countdown" style="
   background:linear-gradient(135deg,#003366,#0055aa);
   color:white;
